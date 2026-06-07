@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab PC Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Lab PC Monitoring Dashboard</h1>
+
+<button onclick="loadData()">Refresh (Live Data)</button>
+
+<div id="testButtons" style="margin: 10px 0; padding: 10px; background: #f0f0f0; border: 1px solid #ccc;">
+    <strong>Test Cases:</strong><br><br>
+    <button onclick="testNormalLogin()">1. Normal Login</button>
+    <button onclick="testForcedLogout()">2. Forced Logout</button>
+    <button onclick="testLockedUser()">3. Locked (Win+L)</button>
+    <button onclick="testNobodyOnline()">4. Nobody Online</button>
+    <button onclick="testLockedThenForced()">5. Mixed Scenario</button>
+</div>
+
+<div style="margin: 10px 0;">
+    <strong>Legend:</strong>
+    <span style="background:#d4edda; padding:3px 10px; margin:0 5px;">Green = Active</span>
+    <span style="background:#fff3cd; padding:3px 10px; margin:0 5px;">Yellow = Locked (Win+L)</span>
+    <span style="background:#d5d8dc; padding:3px 10px; margin:0 5px;">Grey = Previous User</span>
+    <span style="background:#ffffff; padding:3px 10px; margin:0 5px; border:1px solid #ddd;">White = Others</span>
+</div>
+
+<table id="sessionsTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>NT ID</th>
+            <th>PC Name</th>
+            <th>Status</th>
+            <th>Login Time</th>
+            <th>Logout Time</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script src="script.js"></script>
+
+</body>
+</html>
